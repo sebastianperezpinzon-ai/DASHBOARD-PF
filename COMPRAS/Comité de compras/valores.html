@@ -46,33 +46,33 @@
             </p>
         </header>
 
-        <!-- 3. CARDS DE INDICADORES CLAVE (KPIS) -->
+        <!-- 3. CARDS DE INDICADORES CLAVE (KPIS - VIGENCIA 2026) -->
         <section class="w-full max-w-7xl mx-auto px-6 mb-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div class="bg-[#111827] p-5 rounded-xl border border-gray-800 shadow-lg">
                     <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Total Compromisos COP</p>
-                    <p class="text-2xl font-extrabold text-purple-400 mt-2 font-mono">$19.505 Millones</p>
-                    <p class="text-[11px] text-gray-500 mt-1">Acumulado $19.504.916.093 COP</p>
+                    <p class="text-2xl font-extrabold text-purple-400 mt-2 font-mono">$16.163 Millones</p>
+                    <p class="text-[11px] text-gray-500 mt-1">Vigencia 2026: $16.162.516.386 COP</p>
                 </div>
                 <div class="bg-[#111827] p-5 rounded-xl border border-gray-800 shadow-lg">
                     <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Total Compromisos USD</p>
-                    <p class="text-2xl font-extrabold text-emerald-400 mt-2 font-mono">$682.908 USD</p>
-                    <p class="text-[11px] text-gray-500 mt-1">Licenciamiento e innovación</p>
+                    <p class="text-2xl font-extrabold text-emerald-400 mt-2 font-mono">$415.885 USD</p>
+                    <p class="text-[11px] text-gray-500 mt-1">Vigencia 2026 ($415.885,15 USD)</p>
                 </div>
                 <div class="bg-[#111827] p-5 rounded-xl border border-gray-800 shadow-lg">
                     <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Mes de Mayor Inversión</p>
                     <p class="text-2xl font-extrabold text-blue-400 mt-2">Junio</p>
-                    <p class="text-[11px] text-gray-500 mt-1">$6.929M COP + $321K USD</p>
+                    <p class="text-[11px] text-gray-500 mt-1">$6.074M COP + $131K USD (2026)</p>
                 </div>
                 <div class="bg-[#111827] p-5 rounded-xl border border-gray-800 shadow-lg">
                     <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Vigencias Futuras</p>
                     <p class="text-2xl font-extrabold text-amber-400 mt-2">2026 - 2029</p>
-                    <p class="text-[11px] text-gray-500 mt-1">Proyección multianual</p>
+                    <p class="text-[11px] text-gray-500 mt-1">Proyección multianual en tabla</p>
                 </div>
             </div>
         </section>
 
-        <!-- 4. GRÁFICO PRINCIPAL DE VALORES POR MES (DOBLE EJE DE DIVISAS) -->
+        <!-- 4. GRÁFICO PRINCIPAL DE VALORES POR MES (VIGENCIA 2026 - DOBLE EJE DE DIVISAS) -->
         <section class="w-full max-w-7xl mx-auto px-6 mb-10">
             <div class="bg-[#111827] p-6 rounded-xl border border-gray-800 shadow-xl">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-2">
@@ -80,7 +80,7 @@
                         <h2 class="text-xl font-bold text-white flex items-center gap-2">
                             <span class="text-purple-400">📊</span> Distribución Mensual por Divisa (COP vs. USD)
                         </h2>
-                        <p class="text-xs text-gray-400">Comparativa bimoneda con escalas independientes (Eje Izquierdo: COP | Eje Derecho: USD)</p>
+                        <p class="text-xs text-gray-400">Comparativa bimoneda vigencia 2026 con escalas independientes (Eje Izquierdo: COP | Eje Derecho: USD)</p>
                     </div>
                     <div class="flex items-center gap-4 text-xs font-semibold">
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-purple-500 inline-block"></span> Valor COP ($)</span>
@@ -945,7 +945,7 @@
                                 <td colspan="2" class="p-4 text-sm uppercase tracking-wider text-purple-400">Totales Acumulados</td>
                                 <td class="p-4 text-right text-emerald-400 text-sm">$682.908,15 USD</td>
                                 <td class="p-4 text-right text-purple-300 text-sm">$19.504.916.093 COP</td>
-                                <td colspan="4" class="p-4 text-right text-gray-400 text-xs">Compromisos con proyección multianual</td>
+                                <td colspan="4" class="p-4 text-right text-gray-400 text-xs">Vigencia 2026: $415.885,15 USD | $16.162.516.386 COP</td>
                             </tr>
                         </tfoot>
                     </table>
@@ -983,13 +983,13 @@
                 }
             });
 
-            // GRÁFICO DUO-EJE
+            // GRÁFICO DUO-EJE (VALORES REALES VIGENCIA 2026)
             const ctx = document.getElementById('chartValoresMensuales').getContext('2d');
             
-            // Datos Consolidados (Enero - Noviembre)
+            // Datos Consolidados Vigencia 2026 (Enero - Noviembre)
             const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
-            const valoresCOP = [323.36, 6002.75, 1151.63, 1076.43, 258.04, 6929.43, 952.39, 411.11, 1249.53, 676.27, 473.97]; // En Millones de COP
-            const valoresUSD = [0, 89478, 0, 11400, 98287, 321030, 108747, 12000, 41966.15, 0, 0]; // En USD
+            const valoresCOP = [323.36, 4304.59, 1151.63, 955.01, 258.04, 6074.13, 952.39, 374.12, 1249.53, 429.44, 90.27]; // En Millones de COP (2026)
+            const valoresUSD = [0, 89478, 0, 11400, 31642, 130652, 98747, 12000, 41966.15, 0, 0]; // En USD (2026)
 
             new Chart(ctx, {
                 type: 'bar',
@@ -1029,9 +1029,9 @@
                             callbacks: {
                                 label: function(context) {
                                     if (context.dataset.yAxisID === 'yCOP') {
-                                        return ` COP: $${context.parsed.y.toLocaleString('es-CO')} Millones`;
+                                        return ` COP 2026: $${context.parsed.y.toLocaleString('es-CO')} Millones`;
                                     } else {
-                                        return ` USD: $${context.parsed.y.toLocaleString('en-US')} USD`;
+                                        return ` USD 2026: $${context.parsed.y.toLocaleString('en-US')} USD`;
                                     }
                                 }
                             }
