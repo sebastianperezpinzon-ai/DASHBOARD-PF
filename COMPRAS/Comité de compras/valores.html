@@ -51,12 +51,12 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div class="bg-[#111827] p-5 rounded-xl border border-gray-800 shadow-lg">
                     <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Total Compromisos COP</p>
-                    <p class="text-2xl font-extrabold text-purple-400 mt-2 font-mono">$16.694 Millones</p>
-                    <p class="text-[11px] text-gray-500 mt-1">Acumulado $16.694.041.564 COP</p>
+                    <p class="text-2xl font-extrabold text-purple-400 mt-2 font-mono">$19.505 Millones</p>
+                    <p class="text-[11px] text-gray-500 mt-1">Acumulado $19.504.916.093 COP</p>
                 </div>
                 <div class="bg-[#111827] p-5 rounded-xl border border-gray-800 shadow-lg">
                     <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Total Compromisos USD</p>
-                    <p class="text-2xl font-extrabold text-emerald-400 mt-2 font-mono">$628.942 USD</p>
+                    <p class="text-2xl font-extrabold text-emerald-400 mt-2 font-mono">$682.908 USD</p>
                     <p class="text-[11px] text-gray-500 mt-1">Licenciamiento e innovación</p>
                 </div>
                 <div class="bg-[#111827] p-5 rounded-xl border border-gray-800 shadow-lg">
@@ -66,7 +66,7 @@
                 </div>
                 <div class="bg-[#111827] p-5 rounded-xl border border-gray-800 shadow-lg">
                     <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Vigencias Futuras</p>
-                    <p class="text-2xl font-extrabold text-amber-400 mt-2">2026 - 2028</p>
+                    <p class="text-2xl font-extrabold text-amber-400 mt-2">2026 - 2029</p>
                     <p class="text-[11px] text-gray-500 mt-1">Proyección multianual</p>
                 </div>
             </div>
@@ -93,19 +93,25 @@
             </div>
         </section>
 
-        <!-- 5. TABLA DETALLADA DE PUNTOS Y VALORES -->
+        <!-- 5. TABLA DETALLADA DE PUNTOS Y VALORES (DESPLEGABLE) -->
         <main class="w-full max-w-7xl mx-auto px-6 mb-12">
             <div class="bg-[#111827] rounded-xl border border-gray-800 shadow-xl p-6">
-                <div class="flex justify-between items-center mb-6">
+                <div id="toggleTablaHeader" role="button" tabindex="0" aria-expanded="false" aria-controls="contenedorTablaDetalle" class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 cursor-pointer select-none group">
                     <div>
-                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2 group-hover:text-purple-300 transition-colors">
                             <span class="text-emerald-400">📋</span> Registro Detallado de Puntos y Compromisos Presupuestales
                         </h2>
                         <p class="text-xs text-gray-400 mt-1">Listado completo de puntos aprobados, montos iniciales y proyección en vigencias futuras.</p>
                     </div>
+                    <button type="button" id="btnToggleTabla" class="flex items-center gap-2 text-xs font-semibold bg-[#0B0F19] text-purple-400 hover:text-white hover:border-purple-500/50 border border-gray-800 px-4 py-2 rounded-lg transition-all shrink-0">
+                        <span id="textoToggleTabla">Desplegar tabla</span>
+                        <svg id="iconoToggleTabla" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
                 </div>
 
-                <div class="w-full overflow-x-auto">
+                <div id="contenedorTablaDetalle" class="hidden w-full overflow-x-auto mt-6 pt-6 border-t border-gray-800/80">
                     <table class="w-full text-left text-xs text-gray-300">
                         <thead class="bg-[#0B0F19] text-purple-400 uppercase text-[11px] tracking-wider border-b border-gray-800">
                             <tr>
@@ -115,17 +121,19 @@
                                 <th class="p-3.5 text-right">Pesos (COP)</th>
                                 <th class="p-3.5 text-right">Valores 2026</th>
                                 <th class="p-3.5 text-right">Valores 2027</th>
-                                <th class="p-3.5 text-right rounded-r">Valores 2028</th>
+                                <th class="p-3.5 text-right">Valores 2028</th>
+                                <th class="p-3.5 text-right rounded-r">Valores 2029</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-800/60 font-mono">
 
-                            <!-- ENERO -->                           
+                            <!-- ENERO -->
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">LOGAN - BOLSA DE HORAS ACLARACIÓN CONTRATACIÓN NUEVA</td>
                                 <td class="p-3 text-center uppercase text-gray-400">Enero</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$96.390.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
@@ -138,6 +146,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO - ALQUILER ESCENARIOS DEPORTIVOS (FÚTBOL Y TENIS)</td>
@@ -147,12 +156,14 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">SERVICIO DE AGENCIA INTEGRAL DE MERCADEO DIGITAL</td>
                                 <td class="p-3 text-center uppercase text-gray-400">Enero</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$89.250.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
@@ -167,12 +178,14 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">PROYECTO EDITORIAL “LIBRO CECILIA CRISSIEN DE PERICO”</td>
                                 <td class="p-3 text-center uppercase text-gray-400">Febrero</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$46.335.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
@@ -185,12 +198,14 @@
                                 <td class="p-3 text-right text-emerald-300">$29.478 (USD)</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">RENOVACIÓN MELITURNO 2026 - OTROSÍ # 3</td>
                                 <td class="p-3 text-center uppercase text-gray-400">Febrero</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$195.250.587</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
@@ -203,6 +218,7 @@
                                 <td class="p-3 text-right text-emerald-300">$60.000 (USD)</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">ADQUISICIÓN ROBOT HUMANOIDE</td>
@@ -212,12 +228,14 @@
                                 <td class="p-3 text-right text-gray-300">$329.387.042</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ NO. 2 SERVICIO SEGURIDAD Y VIGILANCIA COLVISEG (12 MESES)</td>
                                 <td class="p-3 text-center uppercase text-gray-400">Febrero</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$2.177.530.670</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
@@ -230,6 +248,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO CHECK POINT - FIREWALL PERIMETRAL</td>
@@ -239,6 +258,7 @@
                                 <td class="p-3 text-right text-gray-300">$1.031.814.000</td>
                                 <td class="p-3 text-right text-amber-400">$849.080.000</td>
                                 <td class="p-3 text-right text-amber-400">$849.080.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO PLAN ESTRATÉGICO POSGRADOS 2026 - AGENCIA PUBLICIDAD</td>
@@ -248,12 +268,14 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">ACLARACIÓN SERVICIO AGENCIA INTEGRAL MERCADEO DIGITAL</td>
                                 <td class="p-3 text-center uppercase text-gray-400">Febrero</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$254.250.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
@@ -268,6 +290,7 @@
                                 <td class="p-3 text-right text-gray-300">$168.328.000</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO LICENCIAS CURSO EXCEL</td>
@@ -275,6 +298,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$293.824.000</td>
                                 <td class="p-3 text-right text-gray-300">$293.824.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -286,6 +310,7 @@
                                 <td class="p-3 text-right text-gray-300">$162.000.000</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO GESTIÓN DE COMUNICACIONES ESTRATÉGICAS</td>
@@ -293,6 +318,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$285.600.000</td>
                                 <td class="p-3 text-right text-gray-300">$285.600.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -304,6 +330,7 @@
                                 <td class="p-3 text-right text-gray-300">$105.754.611</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">STAND FERIA DEL LIBRO</td>
@@ -311,6 +338,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$45.390.000</td>
                                 <td class="p-3 text-right text-gray-300">$45.390.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -322,6 +350,7 @@
                                 <td class="p-3 text-right text-gray-300">$60.708.560</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">ÁREA PROTEGIDA</td>
@@ -329,6 +358,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$30.027.230</td>
                                 <td class="p-3 text-right text-gray-300">$30.027.230</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -342,6 +372,7 @@
                                 <td class="p-3 text-right text-gray-300">$211.050.000</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">ACLARACIÓN RENOVACIÓN LICENCIA LINKEDIN HYPERCUBUS</td>
@@ -351,6 +382,7 @@
                                 <td class="p-3 text-right text-gray-300">$60.708.560</td>
                                 <td class="p-3 text-right text-amber-400">$20.236.187</td>
                                 <td class="p-3 text-right text-amber-400">$6.745.396</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO EVENTO DÍA DEL PROFESOR 2026 - COLSUBSIDIO</td>
@@ -358,6 +390,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$52.719.729</td>
                                 <td class="p-3 text-right text-gray-300">$52.719.729</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -369,6 +402,7 @@
                                 <td class="p-3 text-right text-emerald-300">$11.400 (USD)</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">AMPLIACIÓN CONTRATO CONSULTORÍA ORGANIZACIONAL MINSAIT</td>
@@ -376,6 +410,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$337.922.277</td>
                                 <td class="p-3 text-right text-gray-300">$337.922.277</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -387,6 +422,7 @@
                                 <td class="p-3 text-right text-gray-300">$110.503.000</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">EVENTO LANZAMIENTO PLATAFORMA EAN VIRTUAL KOWAL</td>
@@ -396,6 +432,7 @@
                                 <td class="p-3 text-right text-gray-300">$123.733.344</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">COMPRA EQUIPO DE ALMACENAMIENTO DE DATOS NAS</td>
@@ -403,6 +440,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$58.376.392</td>
                                 <td class="p-3 text-right text-gray-300">$58.376.392</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -416,6 +454,7 @@
                                 <td class="p-3 text-right text-gray-300">$45.509.200</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">RENOVACIÓN LICENCIAS MATLAB 2026 - CES S.A.S.</td>
@@ -423,6 +462,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$57.334.618</td>
                                 <td class="p-3 text-right text-gray-300">$57.334.618</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -434,6 +474,7 @@
                                 <td class="p-3 text-right text-gray-300">$72.293.000</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">COMPRA Y ALQUILER DE 1.131 BECAS, TOGAS Y BIRRETES</td>
@@ -441,6 +482,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$82.905.478</td>
                                 <td class="p-3 text-right text-gray-300">$82.905.478</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -452,6 +494,7 @@
                                 <td class="p-3 text-right text-emerald-300">$31.642 (USD)</td>
                                 <td class="p-3 text-right text-emerald-300">$32.749 (USD)</td>
                                 <td class="p-3 text-right text-emerald-300">$33.896 (USD)</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
 
                             <!-- JUNIO -->
@@ -463,6 +506,7 @@
                                 <td class="p-3 text-right text-emerald-300">$90.652 (USD)</td>
                                 <td class="p-3 text-right text-emerald-300">$93.644 (USD)</td>
                                 <td class="p-3 text-right text-emerald-300">$96.734 (USD)</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">CONVOCATORIA PORTAL WEB UNIVERSIDAD EAN - ESINERGIA</td>
@@ -472,6 +516,7 @@
                                 <td class="p-3 text-right text-gray-300">$655.620.000</td>
                                 <td class="p-3 text-right text-amber-400">$301.595.000</td>
                                 <td class="p-3 text-right text-amber-400">$301.595.000</td>
+                                <td class="p-3 text-right text-amber-400">$105.860.417</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ # 6 ADICIÓN PRESUPUESTAL ZOOM CEM S.A.S.</td>
@@ -479,6 +524,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$456.964.760</td>
                                 <td class="p-3 text-right text-gray-300">$456.964.760</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -490,6 +536,7 @@
                                 <td class="p-3 text-right text-gray-300">$99.810.096</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ NO. 2 PLAN DE MITIGACIÓN SOC SOFTWEB B-SECURE</td>
@@ -498,6 +545,7 @@
                                 <td class="p-3 text-right text-purple-300">$274.534.056</td>
                                 <td class="p-3 text-right text-gray-300">$128.282.029</td>
                                 <td class="p-3 text-right text-amber-400">$146.252.027</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
@@ -508,6 +556,7 @@
                                 <td class="p-3 text-right text-emerald-300">$40.000 (USD)</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
                                 <td class="p-3 font-sans text-gray-200 font-medium">LEASING ADQUISICIÓN 474 EQUIPOS DE CÓMPUTO (RENOVACIÓN TECNOLÓGICA)</td>
@@ -515,6 +564,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300 font-bold">$4.733.453.718</td>
                                 <td class="p-3 text-right text-gray-300">$4.733.453.718</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -528,6 +578,7 @@
                                 <td class="p-3 text-right text-emerald-300">$27.122 (USD)</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">SUSCRIPCIÓN BASE DE DATOS PASSPORT EUROMONITOR</td>
@@ -535,6 +586,7 @@
                                 <td class="p-3 text-right text-emerald-400 font-bold">$16.625</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-emerald-300">$16.625 (USD)</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -546,14 +598,16 @@
                                 <td class="p-3 text-right text-gray-300">$129.948.000</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
-                                <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ NO. 3 LCSOLARTE - CONSULTORÍA DIGiTAL</td>
+                                <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ NO. 3 LCSOLARTE - CONSULTORÍA DIGITAL</td>
                                 <td class="p-3 text-center uppercase text-gray-400">Julio</td>
                                 <td class="p-3 text-right text-emerald-400 font-bold">$65.000</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-emerald-300">$55.000 (USD)</td>
                                 <td class="p-3 text-right text-emerald-300">$10.000 (USD)</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
@@ -564,12 +618,14 @@
                                 <td class="p-3 text-right text-gray-300">$127.760.440</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">ALQUILER DE ESCENARIOS DEPORTIVOS</td>
                                 <td class="p-3 text-center uppercase text-gray-400">Julio</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$48.315.648</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
@@ -582,6 +638,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">ADECUACIÓN DE 50 SILLAS DEL AUDITORIO ORÍGENES</td>
@@ -589,6 +646,7 @@
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-purple-300">$44.863.000</td>
                                 <td class="p-3 text-right text-gray-300">$44.863.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
@@ -600,6 +658,7 @@
                                 <td class="p-3 text-right text-gray-300">$58.298.100</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
                             <tr class="hover:bg-gray-800/40 transition-colors">
                                 <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ 10 OPS MEJORAS Y EVOLUTIVOS SAP</td>
@@ -609,15 +668,284 @@
                                 <td class="p-3 text-right text-gray-300">$491.797.345</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
                                 <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+
+                            <!-- AGOSTO -->
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO DESARROLLO, SOPORTE Y MANTENIMIENTO PORTAL WEB EANX</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Agosto</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$83.062.000</td>
+                                <td class="p-3 text-right text-gray-300">$83.062.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO COMPRA DE 72 SILLAS APILABLES PARA AUDITORIO FUNDADORES</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Agosto</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$52.835.857</td>
+                                <td class="p-3 text-right text-gray-300">$15.850.757</td>
+                                <td class="p-3 text-right text-amber-400">$36.985.100</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">RENOVACIÓN BASE DE DATOS EMIS 2026</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Agosto</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$100.667.186</td>
+                                <td class="p-3 text-right text-gray-300">$100.667.186</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">RENOVACIÓN BASE DE DATOS E-LIBRO 2026</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Agosto</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$54.106.792</td>
+                                <td class="p-3 text-right text-gray-300">$54.106.792</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">RENOVACIÓN LICENCIAS SUITE ADOBE</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Agosto</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$120.434.800</td>
+                                <td class="p-3 text-right text-gray-300">$120.434.800</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO SERVICIO DE AGENTES DE IA DE VENTAS OUTBOUND DAPTA INC</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Agosto</td>
+                                <td class="p-3 text-right text-emerald-400 font-bold">$12.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+
+                            <!-- SEPTIEMBRE -->
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO SOPORTE Y MANTENIMIENTO PORTAL WEB ACTUAL</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Septiembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$79.730.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ # 1 ADICIÓN PAUTA DIGITAL GOOGLE Y META 2026</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Septiembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$500.000.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ # SOPORTE Y GARANTÍAS CISCO</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Septiembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$88.785.105</td>
+                                <td class="p-3 text-right text-gray-300">$88.785.105</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ # 1 - ALMACENAMIENTO OFFICE 365</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Septiembre</td>
+                                <td class="p-3 text-right text-emerald-400 font-bold">$1.466,15</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO HABILITACIÓN Y CONSUMO DE AMBIENTE DE NUBE GCP - GEMINI ENTERPRISE</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Septiembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$177.092.400</td>
+                                <td class="p-3 text-right text-gray-300">$177.092.400</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ NO. 1 - LICENCIAS DIGITALES PEARSON MYLAB AND MASTERING Y IELTS + MEL SOAC</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Septiembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$189.721.500</td>
+                                <td class="p-3 text-right text-gray-300">$189.721.500</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">PAUTA CARACOL</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Septiembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$214.200.000</td>
+                                <td class="p-3 text-right text-gray-300">$214.200.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">LICENCIA CORPORATIVA GENIALLY WEB, S.L.</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Septiembre</td>
+                                <td class="p-3 text-right text-emerald-400 font-bold">$12.500</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">LICENCIA CORPORATIVA H5P</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Septiembre</td>
+                                <td class="p-3 text-right text-emerald-400 font-bold">$28.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+
+                            <!-- OCTUBRE -->
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">NOCHE DE GALA - TÉCNICA MONTAJE DE OPERACIÓN E ILUMINACIÓN - NEXTPRO</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Octubre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$47.957.000</td>
+                                <td class="p-3 text-right text-gray-300">$47.957.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">NOCHE DE GALA - ALIMENTACIÓN Y DECORACIÓN - SANTAELLA</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Octubre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$84.669.335</td>
+                                <td class="p-3 text-right text-gray-300">$84.669.335</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">CONTRATACIÓN DEL SERVICIO INTEGRAL DE CATERING Y LOGÍSTICA EVENTO HUMANAMENTE I+D - GRUPO PROMO</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Octubre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$50.088.960</td>
+                                <td class="p-3 text-right text-gray-300">$50.088.960</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">OTROSÍ NO. 1 – BOLSA DE HORAS PARA DESARROLLO, SOPORTE Y MANTENIMIENTO DE APLICACIONES - LOGAN IT SOLUTION</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Octubre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$132.090.000</td>
+                                <td class="p-3 text-right text-gray-300">$132.090.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO AUTOMATIZACIÓN DEL PROCESO DE SUBVENCIONES – CONVENIO JÓVENES A LA U - CONSULTORÍA ORGANIZACIONAL</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Octubre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$92.165.238</td>
+                                <td class="p-3 text-right text-gray-300">$92.165.238</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">ACLARACIÓN – AJUSTE PRESUPUESTAL POR IPC CONTRATO DE SERVICIOS MENSUALES PAM – B-SECURE</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Octubre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$38.914.743</td>
+                                <td class="p-3 text-right text-gray-300">$5.352.858</td>
+                                <td class="p-3 text-right text-amber-400">$25.046.128</td>
+                                <td class="p-3 text-right text-amber-400">$8.515.758</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors bg-gray-900/30">
+                                <td class="p-3 font-sans text-gray-200 font-medium">ACLARACIÓN - AJUSTE PRESUPUESTAL POR IPC MESA DE AYUDA BASIS - CONSULTORÍA ORGANIZACIONAL GRUPO INDRA</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Octubre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$230.380.871</td>
+                                <td class="p-3 text-right text-gray-300">$17.111.705</td>
+                                <td class="p-3 text-right text-amber-400">$61.418.872</td>
+                                <td class="p-3 text-right text-amber-400">$80.887.163</td>
+                                <td class="p-3 text-right text-amber-400">$70.963.130</td>
+                            </tr>
+
+                            <!-- NOVIEMBRE -->
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO PLATAFORMA DE GESTIÓN INTELIGENTE DE TURNOS Y AGENDAMIENTO DE CITAS – VIGENCIA 2027–2028</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Noviembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$299.842.420</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-amber-400">$299.842.420</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">COMPRA Y ALQUILER DE TOGAS, BIRRETES Y BECAS INSTITUCIONALES | CEREMONIAS DE GRADO – NOVIEMBRE 2026</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Noviembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$83.861.572</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-amber-400">$83.861.572</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">CONTRATO IMPRESIÓN DEL LIBRO HUMANISE EN ESPAÑOL</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Noviembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$40.268.750</td>
+                                <td class="p-3 text-right text-gray-300">$40.268.750</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/40 transition-colors">
+                                <td class="p-3 font-sans text-gray-200 font-medium">COMITÉ - OTROSÍ # 2 ADICIÓN PAUTA GOOGLE</td>
+                                <td class="p-3 text-center uppercase text-gray-400">Noviembre</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-purple-300">$50.000.000</td>
+                                <td class="p-3 text-right text-gray-300">$50.000.000</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
+                                <td class="p-3 text-right text-gray-600">-</td>
                             </tr>
 
                         </tbody>
                         <tfoot class="bg-[#0B0F19] text-white font-bold border-t-2 border-gray-700">
                             <tr>
                                 <td colspan="2" class="p-4 text-sm uppercase tracking-wider text-purple-400">Totales Acumulados</td>
-                                <td class="p-4 text-right text-emerald-400 text-sm">$628.942 USD</td>
-                                <td class="p-4 text-right text-purple-300 text-sm">$16.694.041.564 COP</td>
-                                <td colspan="3" class="p-4 text-right text-gray-400 text-xs">Compromisos con proyección multianual</td>
+                                <td class="p-4 text-right text-emerald-400 text-sm">$682.908,15 USD</td>
+                                <td class="p-4 text-right text-purple-300 text-sm">$19.504.916.093 COP</td>
+                                <td colspan="4" class="p-4 text-right text-gray-400 text-xs">Compromisos con proyección multianual</td>
                             </tr>
                         </tfoot>
                     </table>
@@ -631,15 +959,37 @@
         <p>Dirección de Gestión Administrativa • Comité de Compras Institucional</p>
     </footer>
 
-    <!-- 7. SCRIPT DE CONFIGURACIÓN DEL GRÁFICO DUO-EJE -->
+    <!-- 7. SCRIPT DE CONFIGURACIÓN DEL GRÁFICO DUO-EJE Y TABLA DESPLEGABLE -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // CONTROL TABLA DESPLEGABLE
+            const toggleHeader = document.getElementById('toggleTablaHeader');
+            const contenedorTabla = document.getElementById('contenedorTablaDetalle');
+            const textoToggle = document.getElementById('textoToggleTabla');
+            const iconoToggle = document.getElementById('iconoToggleTabla');
+
+            const alternarTabla = () => {
+                const estaOculta = contenedorTabla.classList.toggle('hidden');
+                toggleHeader.setAttribute('aria-expanded', String(!estaOculta));
+                textoToggle.textContent = estaOculta ? 'Desplegar tabla' : 'Ocultar tabla';
+                iconoToggle.classList.toggle('rotate-180', !estaOculta);
+            };
+
+            toggleHeader.addEventListener('click', alternarTabla);
+            toggleHeader.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    alternarTabla();
+                }
+            });
+
+            // GRÁFICO DUO-EJE
             const ctx = document.getElementById('chartValoresMensuales').getContext('2d');
             
-            // Datos Consolidados
-            const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio'];
-            const valoresCOP = [323.36, 6002.75, 1151.63, 1076.43, 258.04, 6929.43, 952.39]; // En Millones de COP
-            const valoresUSD = [0, 89478, 0, 11400, 98287, 321030, 108747]; // En USD
+            // Datos Consolidados (Enero - Noviembre)
+            const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+            const valoresCOP = [323.36, 6002.75, 1151.63, 1076.43, 258.04, 6929.43, 952.39, 411.11, 1249.53, 676.27, 473.97]; // En Millones de COP
+            const valoresUSD = [0, 89478, 0, 11400, 98287, 321030, 108747, 12000, 41966.15, 0, 0]; // En USD
 
             new Chart(ctx, {
                 type: 'bar',
